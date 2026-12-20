@@ -37,6 +37,10 @@ public class ProductService {
     // 🔹 Reduce Stock Logic
     public void reduceStock(Long productId, int quantity) {
 
+        if (quantity <= 0) {
+            throw new RuntimeException("Quantity must be greater than zero");
+        }
+
         Product product = productRepository.findById(productId)
                 .orElseThrow(() -> new RuntimeException("Product not found"));
 
